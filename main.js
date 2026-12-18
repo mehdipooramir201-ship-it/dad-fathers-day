@@ -33,7 +33,38 @@ box(5.5,3.25,.18,mat(0x72583c),0,0,0,board);
 box(5.35,3.1,.08,mat(0x9a7951),0,0,.12,board);
 const photoGroups=[];
 const loader=new THREE.TextureLoader();
-const slots=CONFIG.photos.slice(0,18);
+
+const response = await fetch(
+  "https://api.github.com/repos/mehdipooramir201-ship-it/dad-fathers-day/contents/assets/photos?ref=main"
+);
+
+if (!response.ok) {
+  throw new Error("دریافت فهرست عکس‌ها ناموفق بود");
+}
+
+const files = await response.json();
+
+const imageFiles = files
+  .filter(file =>
+    file.type === "file" &&
+    /\.(jpg|jpeg|png|webp)$/i.test(file.name)
+  )
+  .sort((a, b) =>
+    a.name.localeCompare(b.name, undefined, {
+      numeric: true,
+      sensitivity: "base"
+    })
+  )
+  .slice(0, 18);
+
+const slots = imageFiles.map((file, i) => ({
+  ...(CONFIG.photos[i] || {}),
+  file: file.download_url,
+  title: CONFIG.photos[i]?.title || `خاطره ${i + 1}`,
+  year: CONFIG.photos[i]?.year || "یک خاطره قدیمی",
+  note: CONFIG.photos[i]?.note || "یکی از خاطرات زیبای زندگی"
+}));
+;
 slots.forEach((p,i)=>{
  const col=i%6,row=Math.floor(i/6),x=-2.30+col*.92,y=.86-row*.94;
  const g=new THREE.Group();g.position.set(x,y,.23);board.add(g);
