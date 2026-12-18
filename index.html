@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--cream:#e9dfc8;--gold:#d8b879;--muted:#a99d88}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#090909;color:var(--cream);font-family:Vazirmatn,Tahoma,sans-serif;overflow-x:hidden}
-body{overscroll-behavior:none}#scene{position:fixed;inset:0;z-index:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:#090909;color:var(--cream);font-family:Vazirmatn,Tahoma,sans-serif;overflow-x:hidden}body{height:auto;min-height:600vh}
+body{overscroll-behavior:none}#scene{position:fixed;inset:0;z-index:0}canvas{display:block;width:100%;height:100%;touch-action:pan-y}
 #grain{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E")}
 #hud{position:fixed;inset:0;z-index:3;pointer-events:none}.topline{position:absolute;top:20px;right:22px;left:22px;display:flex;justify-content:space-between;align-items:center;color:#c9b99b;font-size:12px;letter-spacing:.08em;text-shadow:0 2px 8px #000}
 #hint{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);padding:11px 17px;border:1px solid #c8b78b55;background:#17130fc9;border-radius:30px;font-size:12px;color:#e8dcc5;white-space:nowrap;backdrop-filter:blur(8px);transition:opacity .5s}
@@ -25,7 +25,7 @@ body{overscroll-behavior:none}#scene{position:fixed;inset:0;z-index:0}canvas{dis
 .letter h2{font-weight:500;text-align:center;font-size:27px;margin:0 0 20px}.letter p{line-height:2.2;font-size:15px;white-space:pre-line}.giftLinks{border-top:1px solid #6f5c3c66;margin-top:24px;padding-top:18px}.giftRow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-bottom:1px dashed #7b6848}.giftRow strong{font-size:14px}.copy{border:1px solid #5b492d;background:#4a3924;color:#fff4dc;border-radius:4px;padding:9px 16px;font:inherit;cursor:pointer}.copy:disabled{opacity:.4;cursor:not-allowed}.close{display:block;margin:20px auto 0;border:1px solid #665333;background:transparent;color:#302719;padding:9px 22px;font:inherit;cursor:pointer}
 #start{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(ellipse at center,#383027 0%,#171411 60%,#090807 100%);text-align:center;padding:24px}
 .startbox{max-width:560px}.startbox small{color:#c9a96e;letter-spacing:.22em}.startbox h1{font-size:clamp(32px,6vw,60px);font-weight:300;margin:18px 0}.startbox p{color:#c5b9a3;line-height:2;font-size:14px}.startbox button{margin-top:22px;background:#c4a36a;color:#1b1710;border:0;padding:13px 30px;border-radius:2px;font:500 15px Vazirmatn;cursor:pointer}
-#scrollTrack{height:480vh;position:relative;z-index:1;pointer-events:none}
+#scrollTrack{height:600vh;min-height:600vh;position:relative;z-index:1;pointer-events:none}
 #scrollTrack:after{content:"";display:block;height:1px}
 @media(max-width:600px){#chapter{bottom:11vh;right:6vw}#chapter p{font-size:12px}.topline{font-size:10px}#hint{font-size:11px;max-width:90vw}}
 </style>
