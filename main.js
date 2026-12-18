@@ -34,45 +34,49 @@ box(5.35,3.1,.08,mat(0x9a7951),0,0,.12,board);
 const photoGroups=[];
 const loader=new THREE.TextureLoader();
 
-const response = await fetch(
-  "https://api.github.com/repos/mehdipooramir201-ship-it/dad-fathers-day/contents/assets/photos?ref=main"
-);
+// نام واقعی عکس‌های موجود در پوشه assets/photos؛ نیازی به تغییر نام آن‌ها نیست.
+const photoFiles = [
+  "DSC01638.JPG",
+  "DSC01639.JPG",
+  "IMG_20261218_202322_745.jpg",
+  "IMG_20261218_202322_813.jpg",
+  "IMG_20261218_202323_094.jpg",
+  "IMG_20261218_202323_125.jpg",
+  "IMG_20261218_202323_199.jpg",
+  "IMG_20261218_202323_238.jpg",
+  "IMG_20261218_202323_437.jpg",
+  "IMG_20261218_202328_407.jpg",
+  "IMG_20261218_202328_634.jpg",
+  "IMG_20261218_202328_724.jpg",
+  "IMG_20261218_202328_773.jpg",
+  "IMG_20261218_202328_813.jpg",
+  "IMG_20261218_202328_822.jpg",
+  "IMG_20261218_202328_943.jpg",
+  "IMG_20261218_202329_039.jpg",
+  "IMG_20261218_202329_062.jpg",
+  "IMG_20261218_202329_160.jpg"
+];
 
-if (!response.ok) {
-  throw new Error("دریافت فهرست عکس‌ها ناموفق بود");
-}
-
-const files = await response.json();
-
-const imageFiles = files
-  .filter(file =>
-    file.type === "file" &&
-    /\.(jpg|jpeg|png|webp)$/i.test(file.name)
-  )
-  .sort((a, b) =>
-    a.name.localeCompare(b.name, undefined, {
-      numeric: true,
-      sensitivity: "base"
-    })
-  )
-  .slice(0, 18);
-
-const slots = imageFiles.map((file, i) => ({
+const slots = photoFiles.map((name, i) => ({
   ...(CONFIG.photos[i] || {}),
-  file: file.download_url,
+  file: `./assets/photos/${encodeURIComponent(name)}`,
   title: CONFIG.photos[i]?.title || `خاطره ${i + 1}`,
   year: CONFIG.photos[i]?.year || "یک خاطره قدیمی",
   note: CONFIG.photos[i]?.note || "یکی از خاطرات زیبای زندگی"
 }));
-;
+
 slots.forEach((p,i)=>{
- const col=i%6,row=Math.floor(i/6),x=-2.30+col*.92,y=.86-row*.94;
+ const col=i%5,row=Math.floor(i/5),x=-2.02+col*1.01,y=1.02-row*.68;
  const g=new THREE.Group();g.position.set(x,y,.23);board.add(g);
- const paper=box(.82,.72,.055,mat(0xe4d6b8),0,0,0,g);
+ const paper=box(.88,.62,.055,mat(0xe4d6b8),0,0,0,g);
  const imageMat=new THREE.MeshStandardMaterial({color:0x8c806a,roughness:1});
- const image=new THREE.Mesh(new THREE.PlaneGeometry(.70,.46),imageMat);image.position.set(0,.07,.034);g.add(image);
- loader.load(p.file,tex=>{tex.colorSpace=THREE.SRGBColorSpace;image.material=new THREE.MeshStandardMaterial({map:tex,roughness:1});},undefined,()=>{});
- const pin=new THREE.Mesh(new THREE.SphereGeometry(.045,12,10),mat(0x8d3c2b,.4));pin.position.set(0,.30,.08);g.add(pin);
+ const image=new THREE.Mesh(new THREE.PlaneGeometry(.78,.43),imageMat);image.position.set(0,.035,.034);g.add(image);
+ loader.load(p.file,tex=>{
+   tex.colorSpace=THREE.SRGBColorSpace;
+   tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+   image.material=new THREE.MeshStandardMaterial({map:tex,roughness:1});
+ },undefined,()=>{imageMat.color.setHex(0x594b3b);});
+ const pin=new THREE.Mesh(new THREE.SphereGeometry(.04,12,10),mat(0x8d3c2b,.4));pin.position.set(0,.25,.08);g.add(pin);
  g.userData={base:new THREE.Vector3(x,y,.23),photo:p,index:i};photoGroups.push(g);
 });
 // red strings between random pins
@@ -130,7 +134,11 @@ function animate(t){
  const dark=phase>=3?0:phase===2?Math.max(0,1-(scroll-.72)/.12):1;
  ceilingLamp.intensity+=(34*dark-ceilingLamp.intensity)*.08;bulb.material.color.setHex(dark>.2?0xffd69a:0x171512);
  bulbs.forEach((o,i)=>{const flick=phase===2?(Math.sin(time*34+i*9)>0.25?1:0):1;o.l.intensity+=(.7*dark*flick-o.l.intensity)*.12;o.b.material.color.setHex(dark*flick>.2?0xffc777:0x171512);});
- blackout.style.opacity=phase===3?".78":"0";flashTip.style.opacity=phase===3?"1":"0";
+ blackout.style.opacity=phase===3?"1":"0";
+ blackout.style.background=phase===3
+   ? `radial-gradient(circle at ${(pointer.x+1)*50}% ${(1-pointer.y)*50}%, transparent 0 75px, rgba(0,0,0,.82) 155px, #030303 260px)`
+   : "#030303";
+ flashTip.style.opacity=phase===3?"1":"0";
  flash.position.set(pointer.x*4,2.5+pointer.y*2,4.7);flash.target.position.set(pointer.x*3,1.4+pointer.y*1.5,-2.1);
  flash.intensity+=((phase===3?180:0)-flash.intensity)*.1;
  gift.visible=phase===3;
